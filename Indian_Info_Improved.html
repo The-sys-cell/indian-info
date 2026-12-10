@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14213d">
+  <title>Indian Info | Explore India</title>
+  <style>
+    :root {
+      --navy: #14213d;
+      --blue: #234b76;
+      --saffron: #f29b38;
+      --green: #21865b;
+      --paper: #f5f7fb;
+      --ink: #202938;
+      --muted: #64748b;
+      --card: #ffffff;
+      --line: #e5eaf1;
+      --shadow: 0 12px 32px rgba(20, 33, 61, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: 16px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; color: white;
+      background: rgba(20, 33, 61, .96); backdrop-filter: blur(12px);
+      box-shadow: 0 4px 18px rgba(0,0,0,.14);
+    }
+    .topbar-inner {
+      max-width: 1160px; margin: auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { color: white; text-decoration: none; font-weight: 800; letter-spacing: .3px; }
+    .brand span { color: #ffbd68; }
+    nav { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+    nav a {
+      color: #e8eef8; text-decoration: none; font-size: .9rem;
+      padding: 6px 10px; border-radius: 999px;
+    }
+    nav a:hover, nav a:focus-visible { background: rgba(255,255,255,.14); color: white; }
+    .hero {
+      color: white; padding: 76px 22px 70px; text-align: center;
+      background: linear-gradient(120deg, rgba(20,33,61,.96), rgba(35,75,118,.9)),
+        linear-gradient(90deg, #f29b38 0 33%, white 33% 66%, #21865b 66%);
+      border-bottom: 6px solid transparent;
+      border-image: linear-gradient(90deg, var(--saffron), white, var(--green)) 1;
+    }
+    .hero .eyebrow { color: #ffcf91; text-transform: uppercase; letter-spacing: 3px; font-size: .78rem; font-weight: 700; }
+    .hero h1 { color: white; font-size: clamp(2.6rem, 7vw, 5rem); margin: 8px 0 4px; line-height: 1.1; }
+    .hero p { color: #e2eaf5; max-width: 650px; margin: 14px auto 0; font-size: 1.08rem; }
+    main { max-width: 1160px; margin: 34px auto 70px; padding: 0 22px; }
+    .content-section {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: clamp(20px, 4vw, 34px); margin: 22px 0; box-shadow: var(--shadow);
+      scroll-margin-top: 88px;
+    }
+    h1, h2, h3, h4 { line-height: 1.25; }
+    main > h1, .content-section > h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem); color: var(--navy);
+      border-bottom: 3px solid var(--saffron); padding-bottom: 12px; margin: 0 0 20px;
+    }
+    .content-section h2 { color: var(--blue); margin: 22px 0 10px; font-size: 1.45rem; }
+    .content-section h2:first-child { margin-top: 0; }
+    .content-section h3 { color: var(--ink); font-size: 1.05rem; margin: 12px 0 8px; }
+    .content-section h4 { color: var(--muted); font-size: .98rem; margin: 8px 0; }
+    p { margin: 8px 0 14px; }
+    img {
+      display: block; max-width: 100%; width: auto; height: auto; max-height: 420px;
+      object-fit: contain; margin: 14px 0 22px; border-radius: 12px;
+      background: #f0f3f7; border: 1px solid var(--line);
+    }
+    iframe {
+      display: block; width: min(100%, 720px); aspect-ratio: 16 / 9; height: auto;
+      border: 0; border-radius: 14px; margin: 18px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; overflow: hidden; border-radius: 10px; }
+    th, td { padding: 12px 15px; border: 1px solid var(--line); text-align: left; }
+    th { background: var(--navy); color: white; }
+    tr:nth-child(even) td { background: #f6f8fc; }
+    .content-section > div[style*="max-width"] { max-width: 650px !important; }
+    .content-section > div[style*="max-width"] > div {
+      border-radius: 999px; overflow: hidden; height: 16px !important;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.12);
+    }
+    .content-section > div[style*="max-width"] > p { font-weight: 650; margin: 16px 0 5px; }
+    .content-section h2 + h3 { margin-top: 5px; }
+    .timeline-item { border-left: 3px solid #f1b15e; padding-left: 16px; margin: 18px 0 24px; }
+    .timeline-item h2 { margin-bottom: 4px; }
+    .timeline-item img { max-width: 420px; }
+    .note { color: var(--muted); font-size: .92rem; }
+    footer { text-align: center; color: #dbe5f2; background: var(--navy); padding: 28px 18px; }
+    footer strong { color: #ffbd68; }
+    @media (max-width: 700px) {
+      .topbar-inner { align-items: flex-start; flex-direction: column; gap: 5px; }
+      nav { justify-content: flex-start; }
+      nav a { font-size: .82rem; padding: 5px 8px; }
+      .hero { padding: 55px 18px; }
+      main { padding: 0 13px; margin-top: 18px; }
+      .content-section { border-radius: 13px; padding: 19px; margin: 15px 0; }
+      th, td { padding: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">INDIA<span> / INFO</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#names">Names</a>
+        <a href="#national-symbols">Symbols</a>
+        <a href="#anthem">Anthem</a>
+        <a href="#facts">Facts</a>
+        <a href="#history">History</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero" id="top">
+    <div class="eyebrow">A country of diversity and heritage</div>
+    <h1>Indian Info</h1>
+    <p>Explore India's national symbols, geography, people, culture and history.</p>
+  </section>
+  <main id="page-content">
+<h2>Names</h2>
+<h3>Republic of India(English)</h3>
+<h3>भारत की स्वतंत्रता(Hindi-Devanagari)</h3>
+<h3>Bharat Gaṇrājya(Hindi - Hunterian transliteration)</h3>
+<h2>National Symbols</h2>
+<h3>Flag</h3>
+<img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<h3>State Emblem</h3>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsXLRfzrwXgY4IJ7tvAeGuQ-YzLBrMkH_BMAU8agQ2Bw&s=10"
+     alt="Internet picture"
+     width="400">
+<h2>Anthem</h2>
+<h3>Title</h3>
+<h4>জন গণ মন Jana Gana Mana</h4>
+<h4>Hail the ruler of all minds</h4>
+<h3>Date adopted</h3>
+<h4>1950</h4>
+<h3>Lyricist</h3>
+<h4>Rabindranath Tagore</h4>
+<h3>Composer/Artist</h3>
+<h4>Margaret Cousins</h4>
+<iframe
+    width="560"
+    height="315"
+    src="https://www.youtube.com/embed/HtMF973tXIY"
+    title="YouTube video player"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+</iframe>
+<h2>India map</h2>
+<img src="https://media.istockphoto.com/id/843969550/vector/india-map-of-black-contour-curves-of-vector-illustration.jpg?s=612x612&w=0&k=20&c=lm1i3aCyPeg0pFw4xNDkiNWvjOWnb5qtEjXe2u7UGvM="
+     alt="Internet picture"
+     width="400">
+<h2>Population</h2>
+<h3>1'428'627'663 (1st)</h3>
+<h2>Area</h2>
+<h3>3'287'263km²</h3>
+<h2>Capital City</h2>
+<h3>New Delhi</h3>
+<h2>Official languages</h2>
+<h3>Hindi, English</h3>
+<h2>Recognised national languages</h2>
+<h3>None</h3>
+<h2>Recognised Regional languages</h2>
+<h3>State level and Eighth Schedule, Assamese, Bengali, Boro, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Kokborok, Konkani, Maithili, Malayalam, Manipuri, Marathi, Mizo, Nepali, Odia, Punjabi, Sanskrit, Santali, Tamil, Telugu, Urdu</h3>
+<h2>Native languages</h2>
+<h3>447 languages</h3>
+<h2>HDI (Human Development Index)</h2>
+<h3>0.633 (132nd) (medium)</h3>
+<h2>GDP</h2>
+<h3>PPP</h3>
+<h4>Total:11'665'486$(3rd)</h4>
+<h4>Per capita:8'293$(130th)</h4>
+<h3>Nominal</h3>
+<h4>Total:3'468'566$(5th)</h4>
+<h4>Per Capita:2'466$(163rd)</h4>
+<h2>Country Codes</h2>
+<table>
+  <tr>
+    <th>Alpha2</th>
+    <th>Alpha3</th>
+    <th>Numeric</th>
+  </tr>
+
+  <tr>
+    <td>IN</td>
+    <td>IND</td>
+    <td>356</td>
+  </tr>
+</table>
+<h3>Above codes are part of ISO 3166-1 which is a standard defining codes for the names of countries,
+dependent territories, and special areas of geographical interest. It is the first part of the ISO 3166 standard
+published by the International Organization for Standardization (ISO)</h3>
+<h2>Currency</h2>
+<h3>1 Indian rupee (INR)
+    = 100 paisa</h3>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4EXqqyGuKgDGu1RL8gIUT1PpRCx4eIPbMhvZaa5ZwcQ&s=10"
+     alt="Internet picture"
+     width="400">
+<h2>Driving side</h2>
+<h3>Left</h3>
+<h3>INFO: Part of British India before 1947</h3>
+<img src="Gemini_Generated_Image_4t2snk4t2snk4t2s.png"
+     alt="Internet picture"
+     width="400">
+<h2>Calling code</h2>
+<h3>+91</h3>
+<h2>Time zones</h2>
+<h3>UTC+05:30</h3>
+<img src="WhatsApp Image 2026-12-06 at 4.07.49 PM.jpeg" alt="My Image" width="400">
+<h2>Internet TLD</h2>
+<h3>.in</h3>
+<h2>Government: Federal parliamentary constitutional republic</h2>
+<h3>President - Droupadi Murmu</h3>
+<h3>Prime Minister - Narendra Modi</h3>
+<h2>Ethnic Groups</h2>
+
+<div style="width:100%; max-width:500px;">
+
+  <p>Indo-Aryan</p>
+  <div style="background:#4285F4;
+  width:72%; height:20px;"></div>
+
+  <p>Dravidian</p>
+  <div style="background:#34A853;
+  width:25%; height:20px;"></div>
+
+  <p>Mongoloid and other</p>
+  <div style="background:#FBBC04;
+  width:3%; height:20px;"></div>
+
+</div>
+
+<h2>Religions</h2>
+
+<h2>Population by continent</h2>
+
+<div style="width:100%; max-width:500px;">
+
+  <p>Hinduism</p>
+  <div style="background:#4285F4;
+  width:79.8%; height:20px;"></div>
+
+  <p>Islam</p>
+  <div style="background:#34A853;
+  width:14.2%; height:20px;"></div>
+
+  <p>Christianity</p>
+  <div style="background:#FBBC04;
+  width:2.3%; height:20px;"></div>
+
+  <p>Sikhism</p>
+  <div style="background:#EA4335;
+  width:1.7%; height:20px;"></div>
+
+  <p>Buddhism</p>
+  <div style="background:#9C27B0;
+  width:0.7%; height:20px;"></div>
+
+  <p>Jainism</p>
+  <div style="background:#9C27B0;
+  width:0.4%; height:20px;"></div>
+
+  <p>Unaffiliated</p>
+  <div style="background:#9C27B0;
+  width:0.2%; height:20px;"></div>
+
+  <p>Others</p>
+  <div style="background:#9C27B0;
+  width:0.7%; height:20px;"></div>
+
+</div>
+
+<h1>History of India</h1>
+
+<h2>Mauryan Empire</h2>
+<h3>322 BC</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/Flag_of_Maurya_Empire.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<h2>Chola dynasty</h2>
+<h3>184 AD</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Chola_flag.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Delhi_Sultanate_Flag.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<h2>Mughal Empire</h2>
+<h3>1526 AD</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Alam_of_the_Mughal_Empire.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<h2>Mughal Empire</h2> 
+<h3>1674 AD</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Alam_of_the_Mughal_Empire.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<h2>Maratha Empire</h2>
+<h3>1674 AD</h3>
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_the_Maratha_Empire.svg/1280px-Flag_of_the_Maratha_Empire.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+     alt="Internet picture"
+     width="400">  
+<h2>Mughal Empire</h2>
+<h3>1773 AD</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Alam_of_the_Mughal_Empire.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<h2>Company rule in India</h2>
+<h3>1773 AD</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Flag_of_the_British_East_India_Company_%281801%29.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<h2>British Raj</h2>
+<h3>1858 AD</h3>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt9gejllNWAq7p1inPhVAWvynsVC8-snORbK-Gg88Q9A&s=10"
+     alt="Internet picture"
+     width="400">
+<h2>British Raj</h2>
+<h4>Calcutta flag</h4>
+<h3>1906 AD</h3>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO-TFrzejqSMvVFihOB-lg5iSjjDQXaIrfV2Nsv6ZaWA&s=10"
+     alt="Internet picture"
+     width="400">
+<h2>British Raj</h2>
+<h3>1907 AD</h3>
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_India_1907_%28Nationalists_Flag%29.svg/250px-Flag_of_India_1907_%28Nationalists_Flag%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+     alt="Internet picture"
+     width="400">
+<h2>British Raj</h2>
+<h3>1908 AD</h3>
+<img src="https://static.india.com/wp-content/uploads/2017/08/Early-Indian-nationalist-flags-01.jpg"
+     alt="Internet picture"
+     width="400">
+<h2>British Raj</h2>
+<h4>Indian Home Rule movement</h4>
+<h3>1917 AD</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Flag_of_the_Indian_Home_Rule_movement.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<h2>British Raj</h2>
+<h3>1921 AD</h3>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtqkaNxjJS4PHvr9_pp72D_Fk4sYUgFQbeq7kAKHINzQ&s=10"
+     alt="Internet picture"
+     width="400">
+<h2>British raj</h2>
+<h3>1931 AD</h3>
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/1931_Flag_of_India.svg/1280px-1931_Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+     alt="Internet picture"
+     width="400">
+<h2>Republic of India</h2>
+<h3>1947 AD</h3>
+<img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+     alt="Internet picture"
+     width="400">
+<p class="note">End of the information page.</p>
+
+
+ 
+
+
+  </main>
+  <footer><strong>India / Info</strong><br>Thank you for exploring this page.</footer>
+  <script>
+    // Turn the original headings into navigable content sections.
+    const main = document.querySelector("#page-content");
+    const nodes = Array.from(main.children);
+    let currentSection = null;
+    let historySection = null;
+    let sectionCount = 0;
+
+    for (const node of nodes) {
+      if (node.tagName === "H1") {
+        currentSection = document.createElement("section");
+        currentSection.className = "content-section";
+        currentSection.id = node.textContent.toLowerCase().includes("history") ? "history" : "overview";
+        main.appendChild(currentSection);
+        currentSection.appendChild(node);
+        continue;
+      }
+      if (!currentSection) {
+        currentSection = document.createElement("section");
+        currentSection.className = "content-section";
+        currentSection.id = "overview";
+        main.appendChild(currentSection);
+      }
+      if (node.tagName === "H2") {
+        const key = node.textContent.toLowerCase();
+        if (key.includes("names")) node.id = "names";
+        else if (key.includes("national symbols")) node.id = "national-symbols";
+        else if (key.includes("anthem")) node.id = "anthem";
+        else if (["population", "area", "capital city", "official languages", "recognised national languages",
+                  "recognised regional languages", "native languages", "hdi (human development index)",
+                  "gdp", "country codes", "currency", "driving side", "calling code", "time zones",
+                  "internet tld", "government: federal parliamentary consitutional republic",
+                  "ethnic groups", "religions", "population by continent"].includes(key)) {
+          node.id = "facts";
+        }
+        // Keep the history heading and its entries together.
+        if (currentSection.id === "history" && key !== "history of india") {
+          const item = document.createElement("div");
+          item.className = "timeline-item";
+          currentSection.appendChild(item);
+          item.appendChild(node);
+          currentSection._timelineItem = item;
+          continue;
+        }
+      }
+      if (currentSection.id === "history" && currentSection._timelineItem &&
+          !["H1", "H2"].includes(node.tagName)) {
+        currentSection._timelineItem.appendChild(node);
+      } else {
+        currentSection.appendChild(node);
+      }
+    }
+  </script>
+</body>
+</html>
